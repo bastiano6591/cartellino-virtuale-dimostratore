@@ -1,0 +1,185 @@
+/* Stile sobrio e istituzionale (BRIEF §7): un colore primario, verde/rosso
+   solo per esiti e anomalie, niente animazioni decorative. */
+:root {
+  --colore-primario: #1b3a5c;
+  --colore-primario-chiaro: #2f5788;
+  --colore-sfondo: #f4f6f8;
+  --colore-superficie: #ffffff;
+  --colore-testo: #1a2530;
+  --colore-testo-secondario: #5a6b7a;
+  --colore-bordo: #d7dee4;
+  --colore-verde: #1e7e42;
+  --colore-verde-sfondo: #e7f5ec;
+  --colore-rosso: #b3261e;
+  --colore-rosso-sfondo: #fbeae9;
+  --colore-ambra: #8a5a00;
+  --colore-ambra-sfondo: #fdf1dc;
+  --raggio: 8px;
+  --ombra: 0 1px 3px rgba(20, 30, 40, 0.12);
+  --font-base: 16px;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #root { height: 100%; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  background: var(--colore-sfondo);
+  color: var(--colore-testo);
+  font-size: var(--font-base);
+  line-height: 1.45;
+}
+
+.app.modalita-presentazione {
+  --font-base: 20px;
+}
+.app.modalita-presentazione h1 { font-size: 2.1rem; }
+.app.modalita-presentazione h2 { font-size: 1.6rem; }
+.app.modalita-presentazione button { font-size: 1.15rem; padding: 0.9rem 1.3rem; }
+
+a { color: var(--colore-primario-chiaro); }
+
+.app { display: flex; flex-direction: column; min-height: 100%; }
+
+.intestazione {
+  background: var(--colore-primario);
+  color: #fff;
+  padding: 0.7rem 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.intestazione .titolo { font-weight: 600; font-size: 1.1rem; text-decoration: none; color: #fff; }
+.intestazione .titolo small { display: block; font-weight: 400; font-size: 0.7rem; opacity: 0.85; }
+.intestazione nav { display: flex; gap: 0.6rem; flex-wrap: wrap; align-items: center; }
+.intestazione nav a, .intestazione nav button {
+  color: #fff; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.35);
+  padding: 0.35rem 0.7rem; border-radius: var(--raggio); text-decoration: none; font-size: 0.85rem; cursor: pointer;
+}
+.intestazione nav a:hover, .intestazione nav button:hover { background: rgba(255,255,255,0.25); }
+.intestazione .orologio { font-size: 0.8rem; opacity: 0.9; }
+
+.contenuto { flex: 1; padding: 1.2rem; max-width: 1100px; width: 100%; margin: 0 auto; }
+
+.piede {
+  padding: 0.8rem 1.2rem;
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--colore-testo-secondario);
+  border-top: 1px solid var(--colore-bordo);
+  background: var(--colore-superficie);
+}
+.piede .avviso-dati-fittizi { font-weight: 600; }
+
+.scheda {
+  background: var(--colore-superficie);
+  border: 1px solid var(--colore-bordo);
+  border-radius: var(--raggio);
+  box-shadow: var(--ombra);
+  padding: 1rem 1.2rem;
+  margin-bottom: 1rem;
+}
+
+.griglia { display: grid; gap: 1rem; }
+.griglia.due { grid-template-columns: 1fr 1fr; }
+@media (max-width: 760px) { .griglia.due { grid-template-columns: 1fr; } }
+
+button, .bottone {
+  font-family: inherit;
+  font-size: 0.95rem;
+  padding: 0.6rem 1rem;
+  border-radius: var(--raggio);
+  border: 1px solid var(--colore-primario);
+  background: var(--colore-primario);
+  color: #fff;
+  cursor: pointer;
+}
+button.secondario { background: #fff; color: var(--colore-primario); }
+button.pericolo { background: var(--colore-rosso); border-color: var(--colore-rosso); }
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.pulsante-grande {
+  display: block;
+  width: 100%;
+  padding: 1.1rem;
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin-bottom: 0.6rem;
+  text-align: center;
+}
+
+.badge { display: inline-block; padding: 0.15rem 0.55rem; border-radius: 999px; font-size: 0.78rem; font-weight: 600; }
+.badge.verde { background: var(--colore-verde-sfondo); color: var(--colore-verde); }
+.badge.rosso { background: var(--colore-rosso-sfondo); color: var(--colore-rosso); }
+.badge.ambra { background: var(--colore-ambra-sfondo); color: var(--colore-ambra); }
+.badge.neutro { background: #eef1f4; color: var(--colore-testo-secondario); }
+
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+th, td { text-align: left; padding: 0.45rem 0.5rem; border-bottom: 1px solid var(--colore-bordo); }
+th { color: var(--colore-testo-secondario); font-weight: 600; font-size: 0.8rem; text-transform: uppercase; }
+.tabella-scroll { overflow-x: auto; }
+
+.avviso-fittizio {
+  display: inline-block;
+  background: var(--colore-ambra-sfondo);
+  color: var(--colore-ambra);
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--raggio);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* Cornice smartphone per la vista Lavoratore (BRIEF §4.1: "incorniciarla in
+   una sagoma di smartphone rende l'idea" quando proiettata). */
+.cornice-smartphone {
+  max-width: 390px;
+  margin: 0 auto;
+  border: 10px solid #222;
+  border-radius: 34px;
+  background: #222;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+}
+.cornice-smartphone .schermo {
+  background: var(--colore-sfondo);
+  border-radius: 24px;
+  overflow: hidden;
+  min-height: 70vh;
+}
+.cornice-smartphone .schermo .contenuto { padding: 0.9rem; }
+
+.selettore-ruoli { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+.carta-ruolo {
+  background: var(--colore-superficie); border: 1px solid var(--colore-bordo); border-radius: var(--raggio);
+  padding: 1.2rem; box-shadow: var(--ombra); cursor: pointer; text-align: left;
+}
+.carta-ruolo h3 { margin-top: 0; color: var(--colore-primario); }
+
+.riga-confronto { display: flex; gap: 1rem; flex-wrap: wrap; }
+.colonna-confronto { flex: 1; min-width: 260px; }
+.colonna-confronto h3 { border-bottom: 2px solid var(--colore-primario); padding-bottom: 0.3rem; }
+
+.evento-hash { font-family: "Consolas", monospace; font-size: 0.78rem; color: var(--colore-testo-secondario); }
+
+.mappa-contenitore { height: 260px; border-radius: var(--raggio); overflow: hidden; border: 1px solid var(--colore-bordo); }
+
+.stato-corrente {
+  display: flex; align-items: center; justify-content: space-between;
+  background: var(--colore-primario); color: #fff; padding: 0.8rem 1rem; border-radius: var(--raggio); margin-bottom: 1rem;
+}
+
+.form-riga { display: flex; flex-direction: column; gap: 0.3rem; margin-bottom: 0.7rem; }
+.form-riga label { font-size: 0.8rem; color: var(--colore-testo-secondario); font-weight: 600; }
+.form-riga select, .form-riga input, .form-riga textarea {
+  padding: 0.5rem; border: 1px solid var(--colore-bordo); border-radius: var(--raggio); font-family: inherit; font-size: 0.9rem;
+}
+
+.sottonav { display: flex; gap: 0.4rem; margin-bottom: 1rem; flex-wrap: wrap; }
+.sottonav a {
+  padding: 0.4rem 0.8rem; border-radius: 999px; text-decoration: none; font-size: 0.85rem;
+  background: #eef1f4; color: var(--colore-testo);
+}
+.sottonav a.attiva { background: var(--colore-primario); color: #fff; }

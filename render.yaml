@@ -1,0 +1,13 @@
+# Configurazione per il deploy su Render.com (piano gratuito).
+# In dashboard: "New +" -> "Blueprint" -> seleziona questo repository.
+# Render legge questo file e configura da solo il servizio.
+services:
+  - type: web
+    name: cartellino-virtuale-dimostratore
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: 24.19.0
