@@ -7,9 +7,16 @@
 import { DatabaseSync } from 'node:sqlite';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
+import { mkdirSync } from 'node:fs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const DB_PATH = path.join(__dirname, '..', 'data', 'cartellino.db');
+const CARTELLA_DATI = path.join(__dirname, '..', 'data');
+const DB_PATH = path.join(CARTELLA_DATI, 'cartellino.db');
+
+// Su un hosting remoto la cartella "data" non esiste finché non la si crea:
+// è ignorata da git (contiene solo il database rigenerabile) e quindi non
+// arriva col resto del codice al primo deploy.
+mkdirSync(CARTELLA_DATI, { recursive: true });
 
 export const db = new DatabaseSync(DB_PATH);
 db.exec('PRAGMA journal_mode = WAL');
