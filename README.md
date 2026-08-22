@@ -11,6 +11,15 @@ presenze è **semplice, fattibile** e utile a contrastare lavoro nero, sottopaga
 Italia Civile ETS — Convenzionata con ANAC ai sensi dell'art. 18 del D.Lgs. 24/2023.
 Licenza: **AGPL-3.0**.
 
+## Demo online
+
+**https://cartellino-virtuale-dimostratore.onrender.com**
+
+Pubblicata su Render (piano gratuito): se non viene usata per 15 minuti si "addormenta" e il primo
+accesso successivo impiega 10-15 secondi a risvegliarsi. Prima di una presentazione conviene aprire
+il link un minuto in anticipo. Il database si rigenera automaticamente ad ogni riavvio del servizio
+(vedi "Note tecniche" più sotto).
+
 ## Prerequisiti
 
 - [Node.js](https://nodejs.org) 22.5 o successivo, meglio 24 LTS (comprende `npm`). Il backend usa
@@ -118,6 +127,22 @@ durante la presentazione.
 - Il codice fiscale dei personaggi è generato e validato con l'algoritmo di controllo reale
   (vedi `server/src/lib/codiceFiscale.js`).
 - Il numero di CIE dichiarato non è mai conservato in chiaro: solo il suo hash SHA-256.
+
+## Deploy su hosting remoto
+
+Il progetto è pubblicabile come **un solo servizio**: `npm run build` compila il frontend in
+`client/dist`, e il backend (`npm start`) lo serve direttamente dallo stesso indirizzo, API comprese
+— niente domini separati, niente CORS da configurare. Il database SQLite si rigenera da solo al
+primo avvio se manca (utile su un disco effimero, come nei piani gratuiti).
+
+Per Render.com è già pronto `render.yaml` alla radice del repository:
+
+1. Su [render.com](https://render.com) → **New +** → **Web Service** (oppure **Blueprint**, se si
+   preferisce partire da `render.yaml` — ma evitare di usare entrambe le strade sullo stesso
+   repository: creano due servizi separati e duplicati).
+2. Collegare il repository GitHub.
+3. Build command: `npm install && npm run build` — Start command: `npm start`.
+4. Ad ogni push su `master`, Render fa auto-deploy da solo.
 
 ## Fuori perimetro
 
