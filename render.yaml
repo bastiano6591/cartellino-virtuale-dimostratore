@@ -1,11 +1,12 @@
-# Configurazione per il deploy su Render.com (piano gratuito).
+# Configurazione per il deploy su Render.com.
 # In dashboard: "New +" -> "Blueprint" -> seleziona questo repository.
-# Render legge questo file e configura da solo il servizio.
+# Render legge questo file e configura da solo il servizio. Il piano
+# (free / starter / ...) si gestisce dalla dashboard di Render, non qui,
+# per non forzarlo o sovrascriverlo ad ogni sincronizzazione automatica.
 services:
   - type: web
     name: cartellino-virtuale-dimostratore
     runtime: node
-    plan: free
     buildCommand: npm install && npm run build
     startCommand: npm start
     envVars:
